@@ -1,0 +1,6 @@
+User-agent: *
+allow: /index.html
+Disallow: /login.php
+Disallow: /dashboard.php
+Disallow: /admin.php.bak
+Disallow: /backup/

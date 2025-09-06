@@ -1,15 +1,59 @@
-modsec_crs:
-  env_file:
-    - ./env
-  ports:
-    - "9091:80"
-    - "8000:8000"
-    - "8080:8080"
-    - "8888:8888"
-  environment:
-    - PARANOIA=5
-  volumes:
-    - .:/app
-  build: ./
-  container_name: modsec_app
-  privileged: true
+version: '3'
+
+services:
+  modsec_crs:
+    healthcheck:
+      test: ["NONE"]
+    env_file:
+      - ./env
+    ports:
+      - "9091:80"
+      - "8000:8000"
+      - "8080:8080"
+      - "8888:8888"
+    environment:
+      - PARANOIA=5
+      - MODSEC_AUDIT_LOG=/var/log/modsec_audit.log
+      - MODSEC_AUDIT_LOG_TYPE=Serial
+      - MODSEC_UPLOAD_KEEP_FILES=On
+      # MySQL 连接配置（通过环境变量传递）
+      - MYSQL_HOST=mysql
+      - MYSQL_PORT=3306
+      - MYSQL_DATABASE=admin_system
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=Dissertation1!
+      - MODSEC_TMP_DIR=/var/modsec_upload/upload
+      - MODSEC_UPLOAD_DIR=/var/modsec_upload/upload
+    volumes:
+      - ./webpage:/usr/local/apache2/htdocs/
+      - ./honeytrap.conf:/etc/modsecurity.d/honeytrap.conf
+      - ./read_uploaded_file.sh:/usr/local/bin/read_uploaded_file.sh
+    build: ./
+    container_name: modsec_app
+    privileged: true
+    depends_on:
+      - mysql  # 确保 MySQL 先启动
+    networks:
+      - modsec_network
+
+  mysql:
+    image: mysql:8.0
+    container_name: modsec_mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=Dissertation1!
+      - MYSQL_DATABASE=admin_system
+    volumes:
+      - mysql_data:/var/lib/mysql  # 持久化数据
+    networks:
+      - modsec_network
+    ports:
+      - "3306:3306"  # 可选：暴露到宿主机（调试用）
+
+# 自定义网络（确保容器间通过服务名通信）
+networks:
+  modsec_network:
+    driver: bridge
+
+# 数据卷（持久化 MySQL 数据）
+volumes:
+  mysql_data:

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Tech - Drone Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .scroll-container {
+            overflow-y: scroll;
+            height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        .page {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #1e3a8a;
+            color: white;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #93c5fd;
+        }
+
+        .login-icon {
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            color: white;
+        }
+
+        .login-icon:hover {
+            transform: scale(1.1);
+            color: #93c5fd;
+        }
+
+        /* Hero Banner 样式 */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1579829366248-204fe8413f31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 5rem 5rem;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #93c5fd;
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+        }
+
+        .explore-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .explore-btn:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* 产品页面样式 */
+        .products {
+            background-color: #f9f9f9;
+            flex-direction: column;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .products-title {
+            font-size: 2.5rem;
+            color: #1e3a8a;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .products-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin: 0.5rem auto 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-model {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .product-features {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* 公司团队页面样式 - 上下布局 */
+        .about {
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            min-height: 100vh;
+        }
+
+        .about-banner {
+            height: 50vh;
+            width: 100%;
+            background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+        }
+
+        .about-content {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            color: #1e3a8a;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin: 0.5rem auto 0;
+        }
+
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        .about-footer {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.8rem;
+            color: #666;
+        }
+
+        .footer-column i {
+            color: #3b82f6;
+            margin-right: 0.5rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 5rem 2rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .about-banner {
+                height: 40vh;
+                background-position: center 25%;
+            }
+            .about-content {
+                padding: 3rem 1.5rem;
+            }
+            .about-footer {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">FUTURE-TECH</div>
+        <ul class="nav-links">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#products">PRODUCTS</a></li>
+            <li><a href="#about">ABOUT</a></li>
+        </ul>
+        <div class="login-icon">
+            <i class="fas fa-user"></i>
+        </div>
+    </nav>
+
+    <!-- 滚动容器 -->
+    <div class="scroll-container">
+        <!-- 第一屏 -->
+        <section id="home" class="page hero">
+            <div class="hero-content">
+                <h1>Advanced Drone Technology</h1>
+                <h2>Elevate Your Perspective</h2>
+                <p>Discover our cutting-edge drone solutions designed for professionals and enthusiasts alike. Experience unparalleled performance and innovation.</p>
+                <button class="explore-btn" onclick="document.querySelector('#products').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-arrow-down"></i> Explore Drones
+                </button>
+            </div>
+        </section>
+
+        <!-- 第二屏 -->
+        <section id="products" class="page products">
+            <h2 class="products-title">Latest Drone Models</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://image3.suning.cn/uimg/b2c/newcatentries/0000000000-000000000645290538_1_800x800.jpg" alt="SkyMaster X1">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-model">SkyMaster X1</div>
+                        <div class="product-price">$1,299</div>
+                        <div class="product-features">4K Camera • 30min Flight • 5km Range</div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://pic.rmb.bdstatic.com/bjh/down/f8682dd96bbc5fc77ce8f0317165a4af.png" alt="AeroVision Pro">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-model">AeroVision Pro</div>
+                        <div class="product-price">$1,799</div>
+                        <div class="product-features">6K Camera • 40min Flight • 8km Range</div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://img2.baidu.com/it/u=3857541251,3285700518&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500" alt="Industrial Scout">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-model">Industrial Scout</div>
+                        <div class="product-price">$2,499</div>
+                        <div class="product-features">Thermal Imaging • 45min Flight • 10km Range</div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://pic.rmb.bdstatic.com/bjh/news/d7e9f624854977ec92f503f8484402ab9115.jpeg" alt="Cinematic Pro">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-model">Cinematic Pro</div>
+                        <div class="product-price">$3,199</div>
+                        <div class="product-features">8K Cinema Camera • 50min Flight • 15km Range</div>
+                    </div>
+                </div>
+                
+                <!-- 新增的第一个产品 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://img1.baidu.com/it/u=1872236402,3798575586&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500" alt=Mini Explorer>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-model">Mini Explorer</div>
+                        <div class="product-price">$899</div>
+                        <div class="product-features">1080P Camera • 25min Flight • 3km Range • Foldable Design</div>
+                    </div>
+                </div>
+                
+                <!-- 新增的第二个产品 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://img2.baidu.com/it/u=3186414801,2013755226&fm=253&fmt=auto&app=138&f=PNG?w=515&h=329" alt="AgriDrone Pro">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-model">AgriDrone Pro</div>
+                        <div class="product-price">$2,999</div>
+                        <div class="product-features">Multispectral Camera • 60min Flight • 12km Range • Spraying System</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三屏 - 公司团队介绍 -->
+        <section id="about" class="page about">
+            <div class="about-banner"></div>
+            <div class="about-content">
+                <h2 class="about-title">Our Team</h2>
+                <div class="about-text">
+                    <p><span class="highlight">Founded in 2015</span>, Future Tech has grown from a small startup to a leading innovator in drone technology. Our team of 50+ engineers, designers and visionaries are dedicated to pushing the boundaries of aerial innovation.</p>
+                    
+                    <p>We've been honored with the <span class="highlight">2022 Tech Innovation Award</span> and recognized as one of the <span class="highlight">Fastest Growing Companies</span> by Forbes for three consecutive years.</p>
+                    
+                    <p>Our culture values creativity, collaboration and cutting-edge technology. Every drone we build reflects our commitment to quality and performance.</p>
+                </div>
+                
+                <div class="about-footer">
+                    <div class="footer-column">
+                        <h3><i class="fas fa-map-marker-alt"></i> Locations</h3>
+                        <ul>
+                            <li><i class="fas fa-building"></i> Headquarters: San Francisco, CA</li>
+                            <li><i class="fas fa-building"></i> R&D Center: Austin, TX</li>
+                            <li><i class="fas fa-building"></i> Manufacturing: Shenzhen, China</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3><i class="fas fa-envelope"></i> Contact Info</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +1 (800) 555-0199</li>
+                            <li><i class="fas fa-envelope"></i> info@future-tech.com</li>
+                            <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM PST</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
